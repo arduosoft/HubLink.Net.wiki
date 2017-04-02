@@ -40,6 +40,7 @@ Note that in this example we use only our target; it is useful to log also in a 
 *  **destination="http://localhost:55044/api/log":** it's the url of you serve api, change according with your server
 
 ### Usage
-Use it as usual. All log sent to HubLink logger will be forwarded to the server. For 
+Use it as usual. All log sent to HubLink logger will be forwarded to the server. For performance issues best option is to keep debug\trace logs using a local file system appender, but send more important levels (info, error..) to the server. 
+This may vary from application to application basing on how levels are defined and used.
 
 
