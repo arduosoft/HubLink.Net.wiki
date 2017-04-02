@@ -1,17 +1,25 @@
-# Integrate wlog in your application using log4net
 
-Download Wlog client libraries and include it in your poject as reference. 
-You'll need to download the following:
-* Wlog.Clients
-* Wlog.Clients.Log4Net
+## Install library
+Download HubLink client libraries and include it in your poject using nuget. 
+> Install-Package HubLink.Clients.Log4Net
 
-These libraries uses "Newtonsoft Json.Net" library and log4net, so if your project dont use yet you'll have to add them.
+This will install HubLink libs and their references.
 
+> HubLink.Clients
+> HubLink.Clients.Log4Net
+
+
+## Configure log4net
 After that you have the possibility to use two different appenders:
 
-**WebAppender**
+1. WebAppender
+2. BufferedWebAppender
 
-This appender sends single log entry to Wlog.
+Main difference between them is basically that the second one send a chunk of log instead of sending individually. The buffered version is preferred for performance issues, but may create more latency from the creation of log and the moment it is stored in the server (you need to wait fro collecting a set of logs before send...)
+
+### WebAppender
+
+This appender sends single log entry to HubLink Server.
 You have to add the following to the config file of your application:
 ```xml
     <logger name="WebAppenderLogger">
@@ -19,7 +27,7 @@ You have to add the following to the config file of your application:
       <appender-ref ref="WebAppender" />
     </logger>
 
-    <appender name="WebAppender" type="Wlog.Clients.Log4Net.WebAppender, Wlog.Clients.Log4Net" >
+    <appender name="WebAppender" type="HubLink.Clients.Log4Net.WebAppender, HubLink.Clients.Log4Net" >
       <ApplicationKey value="{8C075ED0-45A7-495A-8E09-3A98FD6E8248}" />
       <Destination value="http://localhost:55044/api/log" />
       <layout type="log4net.Layout.PatternLayout">
@@ -27,9 +35,9 @@ You have to add the following to the config file of your application:
       </layout>
     </appender>
 ```
-**BufferedWebAppender**
+### BufferedWebAppender
 
-This appender sends buffers log entries to Wlog; the buffer size can be setted using the parameter _BufferSize_ of the appender.
+This appender sends buffers log entries to HubLink; the buffer size can be setted using the parameter _BufferSize_ of the appender.
 You have to add the following to the config file of your application:
 ```xml
     <logger name="BufferedWebAppenderLogger">
@@ -37,7 +45,7 @@ You have to add the following to the config file of your application:
       <appender-ref ref="BufferedWebAppender" />
     </logger>
 
-    <appender name="BufferedWebAppender" type="Wlog.Clients.Log4Net.BufferedWebAppender, Wlog.Clients.Log4Net" >
+    <appender name="BufferedWebAppender" type="HubLink.Clients.Log4Net.BufferedWebAppender, HubLink.Clients.Log4Net" >
       <ApplicationKey value="{8C075ED0-45A7-495A-8E09-3A98FD6E8248}" />
       <Destination value="http://localhost:55044/api/log" />
       <BufferSize value="1000"/>
@@ -53,7 +61,7 @@ Note that in this example we use only our target; it is useful to log also in a 
 You have to add the following appender to the config file:
 
 
-## Param in target:
+### Param in target:
 
 * **ApplicationKey="{8C075ED0-45A7-495A-8E09-3A98FD6E8248}"** : use guid of your application; this is the guid of preconfigured sample application
-*  *destination="http://localhost:55044/api/log":* it's the url of you serve api, change accordlyung with your server
+*  **destination="http://localhost:55044/api/log":** it's the url of you serve api, change accordlyung with your server
