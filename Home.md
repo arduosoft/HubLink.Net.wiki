@@ -2,8 +2,8 @@ Welcome to the HubLink.Net wiki!
 
 ## Logging
 
- * [[Integrate wlog in your application using Nlog|integrate-wlog-using-nlog]]
- * [[Integrate wlog in your application using log4net|integrate-wlog-using-log4net]]
+ * [[Integrate HubLink in your application using Nlog|integrate-HubLink-using-nlog]]
+ * [[Integrate HubLink in your application using log4net|integrate-HubLink-using-log4net]]
 
 ## KeyPair Storage
 
