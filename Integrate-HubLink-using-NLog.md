@@ -1,4 +1,3 @@
-# Integrate wlog in your application using Nlog
 
 ## Include libraries
 Download Wlog client libraries and include it in your poject as reference using *NuGet*. 
